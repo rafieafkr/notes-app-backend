@@ -1,80 +1,71 @@
 import { nanoid } from 'nanoid';
-import notes from '../notes.js';
+import NoteRepositories from '../repositories/note-repositories.js';
 import InvariantError from '../../../exceptions/invariant-error.js';
 import response from '../../../utils/response.js';
 import NotFoundError from '../../../exceptions/not-found-error.js';
 
-export const createNote = (req, res, next) => {
-  const { title = 'untitled', tags, body } = req.body;
-  const id = nanoid(16);
-  const createdAt = new Date().toISOString();
-  const updatedAt = createdAt;
+export const createNote = async (req, res, next) => {
+  const { title, tags, body } = req.validated;
 
-  const newNote = {
+  const note = await NoteRepositories.createNote({
     title,
     tags,
-    body,
-    id,
-    createdAt,
-    updatedAt,
-  };
+    body
+  });
 
-  notes.push(newNote);
-
-  const isSuccess = notes.filter((note) => note.id === id).length > 0;
-
-  if (!isSuccess) {
+  if (!note) {
     return next(new InvariantError('Catatan gagal ditambahkan'));
   }
 
-  return response(res, 201, 'Catatan berhasil ditambahkan', { noteId: id });
+  return response(res, 201, 'Catatan berhasil ditambahkan', note);
 };
 
 export const getNotes = (req, res) => {
-  const { title = '' } = req.validated;
+  const notes = NoteRepositories.getNotes();
 
-  if (title !== '') {
-    const note = notes.filter((note) => note.title === title);
-    return response(res, 200, 'Catatan berhasil ditemukan', { notes: note });
-  }
-
-  return response(res, 200, 'Catatan berhasil ditemukan', { notes });
+  return response(res, 200, 'Catatan berhasil ditemukan', notes);
 };
 
 export const getNoteById = (req, res, next) => {
   const { id } = req.params;
-  const note = notes.find((note) => note.id === id);
+  const note = NoteRepositories.getNoteId(id);
 
   if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
   }
 
-  return response(res, 200, 'Catatan berhasil ditemukan', { note });
+  return response(res, 200, 'Catatan berhasil ditemukan', note);
 };
 
 export const editNoteById = (req, res, next) => {
   const { id } = req.params;
-  const { title, tags, body } = req.body;
-  const updatedAt = new Date().toISOString();
+  const {
+    title,
+    body,
+    tags,
+  } = req.validated;
 
-  const index = notes.findIndex((note) => note.id === id);
+  const note = NoteRepositories.editNoteById({
+    id,
+    title,
+    body,
+    tags,
+  });
 
-  if (index === -1) {
+  if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
   }
 
-  notes[index] = { ...notes[index], title, tags, body, updatedAt };
-  return response(res, 200, 'Catatan berhasil diperbarui', notes[index]);
+  return response(res, 200, 'Catatan berhasil diperbarui', note);
 };
 
 export const deleteNoteById = (req, res, next) => {
   const { id } = req.params;
-  const index = notes.findIndex((note) => note.id === id);
+  const note = NoteRepositories.deleteNote(id);
 
-  if (index === -1) {
+  if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
   }
 
-  notes.splice(index, 1);
   return response(res, 200, 'Catatan berhasil dihapus');
 };
