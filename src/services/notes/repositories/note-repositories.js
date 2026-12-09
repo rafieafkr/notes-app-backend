@@ -22,14 +22,14 @@ class NoteRepositories {
   }
 
   async getNotes() {
-    const result = await this.pool.query('SELECT * FROM notes');
+    const result = await this.pool.query('SELECT id, title, body, tags, created_at AS "createdAt", updated_at AS "updatedAt" FROM notes');
 
     return result.rows;
   }
 
   async getNoteById(id) {
     const query = {
-      text: 'SELECT * FROM notes where id = $1',
+      text: 'SELECT id, title, body, tags, created_at AS "createdAt", updated_at AS "updatedAt" FROM notes WHERE id = $1',
       values: [id],
     };
 
