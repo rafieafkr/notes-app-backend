@@ -1,4 +1,3 @@
-import { nanoid } from 'nanoid';
 import NoteRepositories from '../repositories/note-repositories.js';
 import InvariantError from '../../../exceptions/invariant-error.js';
 import response from '../../../utils/response.js';
@@ -23,7 +22,7 @@ export const createNote = async (req, res, next) => {
 export const getNotes = (req, res) => {
   const notes = NoteRepositories.getNotes();
 
-  return response(res, 200, 'Catatan berhasil ditemukan', notes);
+  return response(res, 200, 'Catatan berhasil ditemukan', { notes });
 };
 
 export const getNoteById = (req, res, next) => {
