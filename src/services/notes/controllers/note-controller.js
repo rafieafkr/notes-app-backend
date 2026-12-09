@@ -19,15 +19,15 @@ export const createNote = async (req, res, next) => {
   return response(res, 201, 'Catatan berhasil ditambahkan', note);
 };
 
-export const getNotes = (req, res) => {
-  const notes = NoteRepositories.getNotes();
+export const getNotes = async (req, res) => {
+  const notes = await NoteRepositories.getNotes();
 
   return response(res, 200, 'Catatan berhasil ditemukan', { notes });
 };
 
-export const getNoteById = (req, res, next) => {
+export const getNoteById = async (req, res, next) => {
   const { id } = req.params;
-  const note = NoteRepositories.getNoteId(id);
+  const note = await NoteRepositories.getNoteId(id);
 
   if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
@@ -36,7 +36,7 @@ export const getNoteById = (req, res, next) => {
   return response(res, 200, 'Catatan berhasil ditemukan', note);
 };
 
-export const editNoteById = (req, res, next) => {
+export const editNoteById = async (req, res, next) => {
   const { id } = req.params;
   const {
     title,
@@ -44,7 +44,7 @@ export const editNoteById = (req, res, next) => {
     tags,
   } = req.validated;
 
-  const note = NoteRepositories.editNoteById({
+  const note = await NoteRepositories.editNoteById({
     id,
     title,
     body,
@@ -58,9 +58,9 @@ export const editNoteById = (req, res, next) => {
   return response(res, 200, 'Catatan berhasil diperbarui', note);
 };
 
-export const deleteNoteById = (req, res, next) => {
+export const deleteNoteById = async (req, res, next) => {
   const { id } = req.params;
-  const note = NoteRepositories.deleteNote(id);
+  const note = await NoteRepositories.deleteNote(id);
 
   if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
