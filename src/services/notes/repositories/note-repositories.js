@@ -27,13 +27,13 @@ class NoteRepositories {
     return result.rows;
   }
 
-  async getNoteId(id) {
+  async getNoteById(id) {
     const query = {
       text: 'SELECT * FROM notes where id = $1',
       values: [id],
     };
 
-    const result = this.pool.query(query);
+    const result = await this.pool.query(query);
 
     return result.rows[0];
   }
@@ -42,11 +42,11 @@ class NoteRepositories {
     const updatedAt = new Date().toISOString();
 
     const query = {
-      text: 'UPDATE notes SET title = $1, body = $2, tags = $3, update_at = $4 WHERE id = $5 RETURNING id',
+      text: 'UPDATE notes SET title = $1, body = $2, tags = $3, updated_at = $4 WHERE id = $5 RETURNING id',
       values: [title, body, tags, updatedAt, id],
     };
 
-    const result = this.pool.query(query);
+    const result = await this.pool.query(query);
 
     return result.rows[0];
   }
@@ -57,9 +57,9 @@ class NoteRepositories {
       values: [id],
     };
 
-    const result = this.pool.query(query);
+    const result = await this.pool.query(query);
 
-    return result.rows[0].id;
+    return result.rows[0];
   }
 }
 

@@ -27,13 +27,13 @@ export const getNotes = async (req, res) => {
 
 export const getNoteById = async (req, res, next) => {
   const { id } = req.params;
-  const note = await NoteRepositories.getNoteId(id);
+  const note = await NoteRepositories.getNoteById(id);
 
   if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
   }
 
-  return response(res, 200, 'Catatan berhasil ditemukan', note);
+  return response(res, 200, 'Catatan berhasil ditemukan', { note });
 };
 
 export const editNoteById = async (req, res, next) => {
