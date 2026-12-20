@@ -9,8 +9,8 @@ import {
 
 const router = Router();
 
-router.post('/auth', validate(postAuthenticationPayloadSchema), login);
-router.put('/auth', validate(putAuthenticationPayloadSchema), refreshToken);
-router.delete('/auth', validate(deleteAuthenticationPayloadSchema), logout);
+router.post('/authentications', validate(postAuthenticationPayloadSchema), login);
+router.put('/authentications', validate(putAuthenticationPayloadSchema), refreshToken);
+router.delete('/authentications', validate(deleteAuthenticationPayloadSchema), logout);
 
 export default router;
