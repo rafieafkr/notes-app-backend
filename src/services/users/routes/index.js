@@ -7,6 +7,6 @@ const router = Router();
 
 router.post('/users', validate(userPayloadSchema), createUser);
 router.get('/users/:id', getUserById);
-router.get('/users', getUsersByUsername)
+router.get('/users', getUsersByUsername);
 
 export default router;
